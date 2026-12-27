@@ -1,0 +1,101 @@
+{
+  "matches": 10,
+  "wins": 3,
+  "losses": 6,
+  "ties": 1,
+  "first_breach_us": 2,
+  "isolation_ls_ours_data": [],
+  "results": [
+    {
+      "seed": 1,
+      "score_us": 1,
+      "score_opp": 3,
+      "first": "opp",
+      "rounds": 3,
+      "blocks": 1,
+      "seconds": 0.004
+    },
+    {
+      "seed": 2,
+      "score_us": 3,
+      "score_opp": 2,
+      "first": "opp",
+      "rounds": 4,
+      "blocks": 1,
+      "seconds": 0.004
+    },
+    {
+      "seed": 3,
+      "score_us": 3,
+      "score_opp": 2,
+      "first": "opp",
+      "rounds": 5,
+      "blocks": 1,
+      "seconds": 0.004
+    },
+    {
+      "seed": 4,
+      "score_us": 0,
+      "score_opp": 3,
+      "first": "opp",
+      "rounds": 2,
+      "blocks": 1,
+      "seconds": 0.002
+    },
+    {
+      "seed": 5,
+      "score_us": 3,
+      "score_opp": 2,
+      "first": "opp",
+      "rounds": 4,
+      "blocks": 1,
+      "seconds": 0.004
+    },
+    {
+      "seed": 6,
+      "score_us": 2,
+      "score_opp": 3,
+      "first": "us",
+      "rounds": 4,
+      "blocks": 1,
+      "seconds": 0.004
+    },
+    {
+      "seed": 7,
+      "score_us": 2,
+      "score_opp": 3,
+      "first": "opp",
+      "rounds": 5,
+      "blocks": 1,
+      "seconds": 0.005
+    },
+    {
+      "seed": 8,
+      "score_us": 3,
+      "score_opp": 3,
+      "first": "opp",
+      "rounds": 4,
+      "blocks": 1,
+      "seconds": 0.005
+    },
+    {
+      "seed": 9,
+      "score_us": 2,
+      "score_opp": 3,
+      "first": "opp",
+      "rounds": 3,
+      "blocks": 1,
+      "seconds": 0.005
+    },
+    {
+      "seed": 10,
+      "score_us": 2,
+      "score_opp": 3,
+      "first": "us",
+      "rounds": 4,
+      "blocks": 1,
+      "seconds": 0.004
+    }
+  ],
+  "note": "real bwrap-isolated local services, real HTTP; network not container-isolated (host netns blocked); rule-based adaptive attackers, not LLM"
+}

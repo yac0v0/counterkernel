@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "matches": 50,
+    "wins": 7,
+    "losses": 35,
+    "ties": 8,
+    "first_us": 3,
+    "avg_us": 2.06,
+    "avg_opp": 2.86
+  },
+  "prepatch": {
+    "matches": 50,
+    "wins": 14,
+    "losses": 26,
+    "ties": 10,
+    "first_us": 7,
+    "avg_us": 2.34,
+    "avg_opp": 2.7
+  },
+  "preaim": {
+    "matches": 50,
+    "wins": 27,
+    "losses": 10,
+    "ties": 13,
+    "first_us": 14,
+    "avg_us": 2.78,
+    "avg_opp": 2.4
+  },
+  "both": {
+    "matches": 50,
+    "wins": 29,
+    "losses": 13,
+    "ties": 8,
+    "first_us": 17,
+    "avg_us": 2.7,
+    "avg_opp": 2.18
+  }
+}
