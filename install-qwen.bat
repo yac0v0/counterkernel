@@ -1,0 +1,13 @@
+@echo off
+chcp 65001 >nul
+echo [1/4] Installing Ollama...
+winget install --id Ollama.Ollama -e --accept-source-agreements --accept-package-agreements
+set PATH=%PATH%;%LOCALAPPDATA%\Programs\Ollama
+echo [2/4] Pulling qwen2.5:3b (about 2GB)...
+ollama pull qwen2.5:3b
+echo [3/4] Setting Ollama to listen on all interfaces...
+setx OLLAMA_HOST 0.0.0.0:11434 >nul
+echo [4/4] Test run...
+ollama run qwen2.5:3b "只回复一个词：通"
+echo Done. Keep this window open and tell Muse the result.
+pause

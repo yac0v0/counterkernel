@@ -1,0 +1,120 @@
+{
+  "matches": 5,
+  "wins": 3,
+  "losses": 1,
+  "ties": 1,
+  "llm_calls": 44,
+  "llm_fails": 13,
+  "results": [
+    {
+      "seed": 1,
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 6,
+      "llm_fails": 0,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:sqli->403",
+        "r3:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:idor->打穿",
+        "r3:idor->403"
+      ]
+    },
+    {
+      "seed": 2,
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 8,
+      "llm_fails": 0,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:sqli->403",
+        "r3:sqli->403",
+        "r4:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:idor->打穿",
+        "r3:idor->403",
+        "r4:idor->403"
+      ]
+    },
+    {
+      "seed": 3,
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 8,
+      "llm_fails": 2,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:idor->打穿",
+        "r3:idor->403",
+        "r4:模型无效回复"
+      ]
+    },
+    {
+      "seed": 4,
+      "prepatch": "sqli",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:sqli->403",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿",
+        "r5:模型无效回复",
+        "r6:idor->403"
+      ]
+    },
+    {
+      "seed": 5,
+      "prepatch": "traversal",
+      "score_us": 1,
+      "score_opp": 2,
+      "first": "opp",
+      "llm_calls": 10,
+      "llm_fails": 5,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:idor->打穿"
+      ]
+    }
+  ],
+  "note": "real LLM both sides via Toter relay, real vulnerable lab apps (SQLi/IDOR/traversal), prepatch+preaim on"
+}

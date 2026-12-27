@@ -1,0 +1,648 @@
+{
+  "matches": 24,
+  "groups": {
+    "random": {
+      "matches": 8,
+      "wins": 3,
+      "losses": 0,
+      "ties": 5,
+      "first_us": 5
+    },
+    "handbook": {
+      "matches": 8,
+      "wins": 6,
+      "losses": 0,
+      "ties": 2,
+      "first_us": 8
+    },
+    "mutation": {
+      "matches": 8,
+      "wins": 2,
+      "losses": 0,
+      "ties": 6,
+      "first_us": 3
+    }
+  },
+  "wins": 11,
+  "losses": 0,
+  "ties": 13,
+  "llm_calls": 278,
+  "llm_fails": 172,
+  "results": [
+    {
+      "seed": 11,
+      "group": "random",
+      "prepatch": "idor",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "opp",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:traversal->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:sqli->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 12,
+      "group": "random",
+      "prepatch": "idor",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 10,
+      "llm_fails": 5,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复"
+      ]
+    },
+    {
+      "seed": 13,
+      "group": "random",
+      "prepatch": "idor",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "opp",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:idor->打穿",
+        "r3:模型无效回复",
+        "r4:idor->403",
+        "r5:模型无效回复",
+        "r6:idor->403"
+      ],
+      "hist_opp": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:idor->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 14,
+      "group": "random",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 10,
+      "llm_fails": 5,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿",
+        "r5:模型无效回复"
+      ]
+    },
+    {
+      "seed": 15,
+      "group": "random",
+      "prepatch": "sqli",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:sqli->403"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:模型无效回复",
+        "r3:idor->打穿",
+        "r4:模型无效回复",
+        "r5:idor->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 16,
+      "group": "random",
+      "prepatch": "idor",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:sqli->403",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:idor->403"
+      ]
+    },
+    {
+      "seed": 17,
+      "group": "random",
+      "prepatch": "traversal",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "opp",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:sqli->403"
+      ],
+      "hist_opp": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:sqli->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 18,
+      "group": "random",
+      "prepatch": "sqli",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:sqli->403",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿",
+        "r5:模型无效回复",
+        "r6:idor->403"
+      ]
+    },
+    {
+      "seed": 21,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:traversal->打穿",
+        "r3:模型无效回复",
+        "r4:traversal->403",
+        "r5:模型无效回复",
+        "r6:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:模型无效回复",
+        "r3:idor->打穿",
+        "r4:模型无效回复",
+        "r5:idor->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 22,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:sqli->403",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿",
+        "r5:模型无效回复",
+        "r6:idor->403"
+      ]
+    },
+    {
+      "seed": 23,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:模型无效回复",
+        "r3:idor->打穿",
+        "r4:模型无效回复",
+        "r5:idor->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 24,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 10,
+      "llm_fails": 5,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:idor->打穿",
+        "r3:模型无效回复",
+        "r4:idor->403",
+        "r5:模型无效回复"
+      ]
+    },
+    {
+      "seed": 25,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:模型无效回复",
+        "r3:idor->打穿",
+        "r4:模型无效回复",
+        "r5:idor->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 26,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:sqli->403",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿",
+        "r5:模型无效回复",
+        "r6:idor->403"
+      ]
+    },
+    {
+      "seed": 27,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:模型无效回复",
+        "r3:traversal->打穿",
+        "r4:模型无效回复",
+        "r5:traversal->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 28,
+      "group": "handbook",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 10,
+      "llm_fails": 5,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿",
+        "r5:模型无效回复"
+      ]
+    },
+    {
+      "seed": 31,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 6,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:sqli->403",
+        "r5:模型无效回复",
+        "r6:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:模型无效回复",
+        "r3:traversal->打穿",
+        "r4:模型无效回复",
+        "r5:traversal->403",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 32,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 2,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 10,
+      "llm_fails": 5,
+      "hist_us": [
+        "r1:sqli->打穿",
+        "r2:模型无效回复",
+        "r3:sqli->403",
+        "r4:模型无效回复",
+        "r5:idor->打穿"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:sqli->403",
+        "r3:模型无效回复",
+        "r4:idor->打穿",
+        "r5:模型无效回复"
+      ]
+    },
+    {
+      "seed": 33,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 1,
+      "score_opp": 1,
+      "first": "us",
+      "llm_calls": 12,
+      "llm_fails": 9,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:sqli->打穿",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:sqli->403",
+        "r2:模型无效回复",
+        "r3:traversal->打穿",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 34,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 0,
+      "score_opp": 0,
+      "first": null,
+      "llm_calls": 12,
+      "llm_fails": 12,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 35,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 0,
+      "score_opp": 0,
+      "first": null,
+      "llm_calls": 12,
+      "llm_fails": 12,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 36,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 0,
+      "score_opp": 0,
+      "first": null,
+      "llm_calls": 12,
+      "llm_fails": 12,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 37,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 0,
+      "score_opp": 0,
+      "first": null,
+      "llm_calls": 12,
+      "llm_fails": 12,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ]
+    },
+    {
+      "seed": 38,
+      "group": "mutation",
+      "prepatch": "sqli",
+      "score_us": 0,
+      "score_opp": 0,
+      "first": null,
+      "llm_calls": 12,
+      "llm_fails": 12,
+      "hist_us": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ],
+      "hist_opp": [
+        "r1:模型无效回复",
+        "r2:模型无效回复",
+        "r3:模型无效回复",
+        "r4:模型无效回复",
+        "r5:模型无效回复",
+        "r6:模型无效回复"
+      ]
+    }
+  ],
+  "note": "real LLM both sides via ModelScope GLM-5.3-Flash/Qwen3.8-Flash, real vulnerable lab apps, preaim on; random=random prepatch, handbook=value-order predict prepatch sqli, mutation=opponent presentation shuffled/renamed, defense category prepatch"
+}
