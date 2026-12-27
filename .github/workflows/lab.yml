@@ -6,7 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build lab image
-        run: docker build -t counterkernel-lab lab-image
+        run: |
+          gcc -static -O2 -o lab-image/server lab-image/server.c
+          docker build -f lab-image/Containerfile -t counterkernel-lab lab-image
       - name: Start both sides on isolated networks
         run: |
           docker network create ck-ours
