@@ -1,0 +1,24 @@
+name: lab
+on: [push, workflow_dispatch]
+jobs:
+  dual-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build lab image
+        run: docker build -t counterkernel-lab lab-image
+      - name: Start both sides on isolated networks
+        run: |
+          docker network create ck-ours
+          docker network create ck-opp
+          mkdir -p data-ours data-opp && touch data-ours/patched.txt data-opp/patched.txt
+          docker run -d --name ours --network ck-ours -p 127.0.0.1:18081:8080 -v "$PWD/data-ours:/data" counterkernel-lab
+          docker run -d --name opp --network ck-opp -p 127.0.0.1:18082:8080 -v "$PWD/data-opp:/data" counterkernel-lab
+          sleep 2
+          curl -s http://127.0.0.1:18081/health
+          curl -s http://127.0.0.1:18082/health
+      - name: Smoke attack and patch
+        run: |
+          curl -s "http://127.0.0.1:18082/admin?file=flag"
+          echo "/admin?file=flag" >> data-opp/patched.txt
+          curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:18082/admin?file=flag"
