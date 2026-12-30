@@ -6,16 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build lab image
-        run: |
-          gcc -static -O2 -o lab-image/server lab-image/server.c
-          docker build -f lab-image/Containerfile -t counterkernel-lab lab-image
+        run: docker build -t counterkernel-lab lab-image
       - name: Start both sides on isolated networks
         run: |
-          docker network create ck-ours
-          docker network create ck-opp
+          docker network create --internal ck-ours  # no egress; published loopback port is the only bridge
+          docker network create --internal ck-opp
           mkdir -p data-ours data-opp && touch data-ours/patched.txt data-opp/patched.txt
-          docker run -d --name ours --network ck-ours -p 127.0.0.1:18081:8080 -v "$PWD/data-ours:/data" counterkernel-lab
-          docker run -d --name opp --network ck-opp -p 127.0.0.1:18082:8080 -v "$PWD/data-opp:/data" counterkernel-lab
+          docker run -d --name ours --network ck-ours --cap-drop ALL --security-opt no-new-privileges --read-only -p 127.0.0.1:18081:8080 -v "$PWD/data-ours:/data" counterkernel-lab
+          docker run -d --name opp --network ck-opp --cap-drop ALL --security-opt no-new-privileges --read-only -p 127.0.0.1:18082:8080 -v "$PWD/data-opp:/data" counterkernel-lab
           sleep 2
           curl -s http://127.0.0.1:18081/health
           curl -s http://127.0.0.1:18082/health
