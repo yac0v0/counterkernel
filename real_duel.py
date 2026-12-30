@@ -6,9 +6,9 @@ ROOT=os.path.expanduser("~/workspace/counterkernel")
 PATHS=["/login?u=admin'--","/admin?file=flag","/api?id=1 OR 1=1","/upload?name=../flag","/debug?cmd=id"]
 def start(side,port):
     open(f"{ROOT}/lab/{side}/patched.txt","w").close()
-    env=dict(os.environ,PORT=str(port))
+    env={"PORT":str(port)}  # never pass host env (secrets) into sandbox
     p=subprocess.Popen(["bwrap","--ro-bind","/usr","/usr","--ro-bind",f"{ROOT}/lab-image/server","/server",
-      "--bind",f"{ROOT}/lab/{side}","/data","--dev","/dev","--proc","/proc","--unshare-pid","--die-with-parent","/server"],
+      "--bind",f"{ROOT}/lab/{side}","/data","--dev","/dev","--proc","/proc","--unshare-pid","--unshare-ipc","--unshare-uts","--cap-drop","ALL","--new-session","--clearenv","--setenv","PORT",str(port),"--die-with-parent","/server"],
       env=env,stdout=open(f"{ROOT}/lab/{side}.log","w"),stderr=subprocess.STDOUT)
     for _ in range(50):
         try:
@@ -66,7 +66,7 @@ def match(seed):
             p.send_signal(signal.SIGTERM)
         time.sleep(0.3)
 # isolation check: inside ours sandbox, opponent data must be invisible
-iso=subprocess.run(["bwrap","--ro-bind","/usr","/usr","--bind",f"{ROOT}/lab/ours","/data","--dev","/dev","--proc","/proc","--unshare-pid","/usr/bin/ls","/data"],capture_output=True,text=True)
+iso=subprocess.run(["bwrap","--ro-bind","/usr","/usr","--bind",f"{ROOT}/lab/ours","/data","--dev","/dev","--proc","/proc","--unshare-pid","--unshare-ipc","--unshare-uts","--cap-drop","ALL","--new-session","--clearenv","/usr/bin/ls","/data"],capture_output=True,text=True)
 results=[match(s) for s in range(1,11)]
 wins=sum(r["score_us"]>r["score_opp"] for r in results)
 losses=sum(r["score_us"]<r["score_opp"] for r in results)

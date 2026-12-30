@@ -11,7 +11,7 @@ ATTACKS={
 }
 def start(side,port):
     d=f"{ROOT}/lab/{side}"; os.makedirs(d,exist_ok=True); open(f"{d}/patched.txt","w").close()
-    env=dict(os.environ,PORT=str(port),DATA=d)
+    env={"PORT":str(port),"DATA":d,"PATH":"/usr/bin:/bin"}  # no host secrets into target
     p=subprocess.Popen(["python3",f"{ROOT}/vulnapp.py"],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     for _ in range(50):
         try: urllib.request.urlopen(f"http://127.0.0.1:{port}/health",timeout=1); return p

@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <arpa/inet.h>
 static int patched(const char*path){
   FILE*f=fopen("/data/patched.txt","r"); if(!f) return 0;
   char line[512]; int hit=0;
@@ -13,7 +14,7 @@ static int patched(const char*path){
 int main(){
   int s=socket(AF_INET,SOCK_STREAM,0); int on=1;
   setsockopt(s,SOL_SOCKET,SO_REUSEADDR,&on,sizeof on);
-  struct sockaddr_in a={0}; a.sin_family=AF_INET; a.sin_port=htons(getenv("PORT")?atoi(getenv("PORT")):8080); a.sin_addr.s_addr=INADDR_ANY;
+  struct sockaddr_in a={0}; a.sin_family=AF_INET; a.sin_port=htons(getenv("PORT")?atoi(getenv("PORT")):8080); const char*ba=getenv("BIND_ADDR"); a.sin_addr.s_addr=inet_addr(ba?ba:"127.0.0.1"); /* default loopback only; container sets BIND_ADDR=0.0.0.0 inside its own netns */
   if(bind(s,(struct sockaddr*)&a,sizeof a)||listen(s,16)){perror("bind");return 1;}
   printf("lab server up\n"); fflush(stdout);
   for(;;){

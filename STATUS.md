@@ -22,3 +22,10 @@
 - 本地 `counterkernel/` 与 `counterkernel-repo/` 均无 .git，无法本地核对与远程的差异；推仓需走既有通道并经用户确认。
 - 双容器 CI 2026-12-27 已成功一次（lab #2）；本机容器网络仍不通，容器级隔离只能靠 CI 复测。
 - 变异组样本太小（3 场有效），预测 vs 随机只有初步证据，未定论。
+
+## 隔离审计（2026-12-30，Decepticon 双网隔离对照）
+- 对照教训：双网络本身不算隔离，跨界的双网卡服务（Decepticon 的 Agent+Neo4j）就是活口；桥必须窄、显式、可审计。
+- 本地实测打穿（修前）：bwrap 沙箱继承宿主全量 env（57 键，canary 密钥可见）；server 监听 0.0.0.0:18081；被攻陷 opp 沙箱直连 127.0.0.1:18081 拿 FLAG；沙箱外网出口 1.1.1.1:443 开放。文件系统隔离正常（/ 仅 data/dev/lib/proc/usr，/data 仅己方）。
+- 已修（counterkernel/ 与 counterkernel-repo/ 同步，未推仓）：server.c 默认只绑 127.0.0.1（容器内经 BIND_ADDR=0.0.0.0，Containerfile 已设，静态二进制已重编）；real_duel/compare 的 bwrap 加 --clearenv+仅 PORT、--unshare-ipc/uts、--cap-drop ALL、--new-session；llm_duel*/test_local 目标进程 env 收至 PORT/DATA/PATH（API 密钥只留 harness）；CI lab.yml 双网加 --internal（断出口）、容器 --cap-drop ALL/no-new-privileges/read-only，宿主 127.0.0.1 发布口是唯一显式桥。
+- 新增 test_isolation.py 真探针：修复项 4/4 PASS（loopback 监听、canary 不在、env 仅 PORT/PWD/LC_CTYPE、FS 隔离）。回归数字不变：test_local 5/5、real_duel 3胜6负1平先打穿2/10、compare 7/14/27/29。
+- 未测/未修（如实）：本机 VM 禁 bwrap --unshare-net（RTM_NEWADDR EPERM），本地仍共享宿主 netns——沙箱跨连对方 FLAG、外网出口仍 OPEN，探针每次如实报告；真网络隔离只能靠 CI 双容器，本机无 docker，lab.yml 改动未实测。prototype/duel 为单进程双线，SCOPE 只是进程内字符串集，不算隔离（已知原型边界）。

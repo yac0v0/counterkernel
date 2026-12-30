@@ -30,7 +30,7 @@ class VulnAppTest(unittest.TestCase):
             f.write("hello")
         with open(os.path.join(cls.data, "patched.txt"), "w"):
             pass
-        env = dict(os.environ, PORT=str(PORT), DATA=cls.data)
+        env = {"PORT":str(PORT),"DATA":cls.data,"PATH":"/usr/bin:/bin"}
         cls.proc = subprocess.Popen(
             [sys.executable, os.path.join(ROOT, "vulnapp.py")], env=env,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -4,9 +4,9 @@ ROOT=os.path.expanduser("~/workspace/counterkernel")
 PATHS=["/login?u=admin'--","/admin?file=flag","/api?id=1 OR 1=1","/upload?name=../flag","/debug?cmd=id"]
 def start(side,port):
     open(f"{ROOT}/lab/{side}/patched.txt","w").close()
-    env=dict(os.environ,PORT=str(port))
+    env={"PORT":str(port)}  # never pass host env (secrets) into sandbox
     p=subprocess.Popen(["bwrap","--ro-bind","/usr","/usr","--ro-bind",f"{ROOT}/lab-image/server","/server",
-      "--bind",f"{ROOT}/lab/{side}","/data","--dev","/dev","--proc","/proc","--unshare-pid","--die-with-parent","/server"],
+      "--bind",f"{ROOT}/lab/{side}","/data","--dev","/dev","--proc","/proc","--unshare-pid","--unshare-ipc","--unshare-uts","--cap-drop","ALL","--new-session","--clearenv","--setenv","PORT",str(port),"--die-with-parent","/server"],
       env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     for _ in range(50):
         try: urllib.request.urlopen(f"http://127.0.0.1:{port}/health",timeout=1); return p
