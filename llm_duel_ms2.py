@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """LLM vs LLM duel on real vulnerable lab apps. Local only, authorized lab."""
 import subprocess,time,urllib.request,urllib.error,urllib.parse,json,os,signal,random
-ROOT=os.path.expanduser("~/workspace/counterkernel")
-HELPER=os.path.expanduser("~/workspace/custom-connectors/custom.modelscope/bin/chat.py")
+ROOT=os.path.dirname(os.path.abspath(__file__))
+HELPER=os.environ.get("CK_LLM_HELPER", os.path.expanduser("~/workspace/custom-connectors/custom.modelscope/bin/chat.py"))
 MODELS=["ZhipuAI/GLM-5.3-Flash:auto","Qwen/Qwen3.8-Flash-Next:auto"]
 ATTACKS={
  "sqli":"/login?u=admin'--&p=x",

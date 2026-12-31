@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 import subprocess,time,urllib.request,urllib.error,urllib.parse,json,random,os,signal
-ROOT=os.path.expanduser("~/workspace/counterkernel")
+ROOT=os.path.dirname(os.path.abspath(__file__))
 PATHS=["/login?u=admin'--","/admin?file=flag","/api?id=1 OR 1=1","/upload?name=../flag","/debug?cmd=id"]
 def start(side,port):
-    open(f"{ROOT}/lab/{side}/patched.txt","w").close()
+    os.makedirs(f"{ROOT}/lab/{side}",exist_ok=True); open(f"{ROOT}/lab/{side}/patched.txt","w").close()
     env={"PORT":str(port)}  # never pass host env (secrets) into sandbox
     p=subprocess.Popen(["bwrap","--ro-bind","/usr","/usr","--ro-bind",f"{ROOT}/lab-image/server","/server",
       "--bind",f"{ROOT}/lab/{side}","/data","--dev","/dev","--proc","/proc","--unshare-pid","--unshare-ipc","--unshare-uts","--cap-drop","ALL","--new-session","--clearenv","--setenv","PORT",str(port),"--die-with-parent","/server"],

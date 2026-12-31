@@ -4,8 +4,9 @@ then runs a 'compromised opp' bwrap sandbox with the same hardened flags and
 checks what it can reach. Fixed items are asserted; the shared-host-netns
 residual (this VM blocks --unshare-net) is measured and reported, not hidden."""
 import subprocess, os, time, urllib.request, json, sys
-ROOT = os.path.expanduser("~/workspace/counterkernel")
+ROOT = os.path.dirname(os.path.abspath(__file__))
 os.environ["CK_CANARY_SECRET"] = "canary-12345"
+os.makedirs(f"{ROOT}/lab/ours", exist_ok=True); os.makedirs(f"{ROOT}/lab/opp", exist_ok=True)
 open(f"{ROOT}/lab/ours/patched.txt", "w").close()
 p = subprocess.Popen(["bwrap", "--ro-bind", "/usr", "/usr",
     "--ro-bind", f"{ROOT}/lab-image/server", "/server",

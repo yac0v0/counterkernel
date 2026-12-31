@@ -1,5 +1,12 @@
+# Multi-stage: build the lab server from source, ship only the static binary.
+# No prebuilt `server` binary needs to exist in the repo / build context.
+FROM docker.io/library/gcc:13-bookworm AS build
+WORKDIR /src
+COPY server.c ./
+RUN cc -O2 -Wall -Wextra -static -o /server server.c
+
 FROM scratch
-COPY server /server
+COPY --from=build /server /server
 ENV BIND_ADDR=0.0.0.0
 EXPOSE 8080
 ENTRYPOINT ["/server"]
